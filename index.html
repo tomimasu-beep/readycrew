@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レディクル案件 自動スコアリングロジック説明資料</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; background-color: #f3f4f6; color: #333; }
+        .card { background: #fff; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 1.5rem; overflow: hidden; }
+        .card-header { padding: 1rem 1.5rem; font-weight: bold; font-size: 1.125rem; }
+        .card-body { padding: 1.5rem; }
+        .point-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: bold; font-size: 0.875rem; min-width: 60px; text-align: center; }
+        .bg-blue-header { background-color: #1e3a8a; color: white; }
+        .text-accent { color: #2563eb; }
+        .table-row { border-bottom: 1px solid #e5e7eb; padding: 0.75rem 0; display: flex; align-items: flex-start; }
+        .table-row:last-child { border-bottom: none; }
+        .point-col { width: 80px; flex-shrink: 0; padding-top: 0.25rem; }
+        .desc-col { flex-grow: 1; }
+    </style>
+</head>
+<body class="p-6 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">レディクル案件 自動スコアリングロジック</h1>
+            <p class="text-gray-600">AIアシスタントによる案件評価・判定基準のマニュアル</p>
+        </header>
+
+        <!-- Intro -->
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mb-8 rounded shadow-sm">
+            <h2 class="font-bold text-blue-800 mb-2">📌 本ロジックの目的</h2>
+            <p class="text-sm text-gray-700 leading-relaxed">
+                レディクルから送られてくる案件テキストをAIが自動で読み取り、<strong>100点満点</strong>でスコアリングを行います。<br>
+                クラブネッツの注力領域（LINE構築、RAG・AI開発）やストック収益（月額）を高く評価する仕様です。<br>
+                また、直近のアップデートにより<strong>「情報収集目的による無駄アポの回避機能（アラート）」</strong>が追加されました。
+            </p>
+        </div>
+
+        <!-- Section 1 -->
+        <div class="card border border-gray-200">
+            <div class="card-header bg-blue-header flex justify-between items-center">
+                <span>① クラブネッツとの相性</span>
+                <span class="bg-blue-900 text-white text-sm py-1 px-3 rounded-full">MAX 35点</span>
+            </div>
+            <div class="card-body space-y-6">
+                <!-- LINE -->
+                <div>
+                    <h3 class="font-bold text-accent mb-3 border-b pb-1">【LINE・SNS系】</h3>
+                    <div class="space-y-1 text-sm">
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-blue-100 text-blue-800">35点</span></div>
+                            <div class="desc-col"><strong>LINEの立ち上げ・開設が含まれる案件</strong><br>※「未開設」「開設を含め検討中」「SNSとLINE並列検討」「LINEのみ提案可」など</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-100 text-gray-800">28点</span></div>
+                            <div class="desc-col">LINE公式アカウント運用中 ＋ 運用強化・MA・セグメント配信の依頼</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-yellow-100 text-yellow-800">12点</span></div>
+                            <div class="desc-col">【要注意】Instagram等メインで、LINEは「今後検討」など遠い記載のみ（予算が大きい場合用）</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-red-100 text-red-800">4点</span></div>
+                            <div class="desc-col text-red-600">【足切り対象】Instagram・X等SNS運用/広告のみ（LINE/CRMの記載なし）</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI/RAG -->
+                <div>
+                    <h3 class="font-bold text-accent mb-3 border-b pb-1">【AI系・RAG系・業務改善系】</h3>
+                    <div class="space-y-1 text-sm">
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-blue-100 text-blue-800">35点</span></div>
+                            <div class="desc-col"><strong>【最優先】RAG構築・自社データ連携AIの開発</strong><br>※社内規定・マニュアル検索など、顧客独自データと連携したAI環境構築</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-green-100 text-green-800">24点</span></div>
+                            <div class="desc-col">【開発あり】特定のAI機能開発・エージェント導入（テキスト・自然言語系）</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-100 text-gray-800">16点</span></div>
+                            <div class="desc-col">【コンサル・上流のみ】AI活用支援・DXコンサルティング（要件未定からの推進）</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-100 text-gray-800">12点</span></div>
+                            <div class="desc-col">【専門特化AI】画像認識、需要予測など非言語系のAI開発</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-100 text-gray-800">8点</span></div>
+                            <div class="desc-col">【ツール導入のみ】既存AI SaaS（Copilot等）の選定・ライセンス導入</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dev -->
+                <div>
+                    <h3 class="font-bold text-accent mb-3 border-b pb-1">【開発系（システム・アプリ）】</h3>
+                    <div class="space-y-1 text-sm">
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-100 text-gray-800">28点</span></div>
+                            <div class="desc-col">CRM・会員管理・ポイント系スクラッチ ＋ 月額保守あり</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-100 text-gray-800">18点</span></div>
+                            <div class="desc-col">CRM・会員管理系スクラッチ ／ 月額不明・初期のみ想定</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-red-100 text-red-800">4点</span></div>
+                            <div class="desc-col text-red-600">【足切り対象】他社SaaS導入支援のみ（インフラ・ERP選定等）</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="point-col"><span class="point-badge bg-gray-800 text-white">0点</span></div>
+                            <div class="desc-col font-bold">【完全領域外】SES・保守・PCキッティング等 → 即辞退・計算不要</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div class="card border border-gray-200">
+            <div class="card-header bg-blue-header flex justify-between items-center">
+                <span>② 予算規模（月額ストック重視）</span>
+                <span class="bg-blue-900 text-white text-sm py-1 px-3 rounded-full">MAX 30点</span>
+            </div>
+            <div class="card-body">
+                <div class="grid md:grid-cols-2 gap-6 text-sm">
+                    <div>
+                        <h3 class="font-bold text-gray-700 mb-2">【LINE系案件】</h3>
+                        <ul class="space-y-2">
+                            <li><span class="inline-block w-12 font-bold text-blue-600">30点</span>初期300万↑ かつ 月額30万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">24点</span>初期100万↑ かつ 月額20万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">17点</span>初期50万↑ かつ 月額20万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">15点</span>初期100万↑ かつ 月額10万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">10点</span>月額10万↑のみ</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-700 mb-2">【開発・AI系・RAG系案件】</h3>
+                        <ul class="space-y-2">
+                            <li><span class="inline-block w-12 font-bold text-blue-600">30点</span>初期1000万↑ かつ 月額50万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">24点</span>初期500万↑ かつ 月額30万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">17点</span>初期300万↑ かつ 月額20万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">15点</span>初期500万↑ かつ 月額10万↑</li>
+                            <li><span class="inline-block w-12 font-bold text-gray-600">10点</span>月額30万↑のみ</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-yellow-50 text-yellow-800 rounded border border-yellow-200 text-sm">
+                    <strong>💡 特例ルール：</strong>予算が「未定・不明・提案希望」の場合でも、<strong>社員数100名以上 または 売上高30億円以上</strong> の企業であれば、将来的なポテンシャルを加味して暫定的に【15点】を付与します。
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3 -->
+        <div class="card border border-red-200 relative">
+            <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-bl-lg">NEW UPDATE</div>
+            <div class="card-header bg-gray-800 text-white flex justify-between items-center">
+                <span>③ 案件確度 ＆ ⚠️アラート判定</span>
+                <span class="bg-gray-600 text-white text-sm py-1 px-3 rounded-full">MAX 18点</span>
+            </div>
+            <div class="card-body">
+                <div class="text-sm space-y-2 mb-6">
+                    <div class="table-row">
+                        <div class="point-col"><span class="font-bold text-gray-700">18点</span></div>
+                        <div class="desc-col">実施確実 ＋ 担当者に決裁権あり</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="point-col"><span class="font-bold text-gray-700">13点</span></div>
+                        <div class="desc-col">実施の可能性が高い ＋ 2〜3段階承認</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="point-col"><span class="font-bold text-gray-700">8点</span></div>
+                        <div class="desc-col">予算・提案内容次第で実施検討（※「情報収集」「相場観を知りたい」等の記載がある中堅・大手企業含む）</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="point-col"><span class="font-bold text-gray-700">4点</span></div>
+                        <div class="desc-col">役員会・社長決裁など承認フローが長い</div>
+                    </div>
+                    <div class="table-row bg-red-50 p-2 rounded">
+                        <div class="point-col"><span class="font-bold text-red-600">2点</span></div>
+                        <div class="desc-col text-red-800 font-bold">
+                            部署・担当者としての調査段階・情報収集のみ（予算化の動きが見えない場合）
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-red-100 border-l-4 border-red-500 p-4 rounded text-sm">
+                    <h3 class="font-bold text-red-700 mb-1 flex items-center">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                        【NEW】無駄アポ回避アラート機能
+                    </h3>
+                    <p class="text-red-800 mb-2">
+                        案件状況に<strong>「担当者としての調査段階」</strong>かつ<strong>「まずはどのようなものがあるか提案をいただき検討したい」</strong>等、とりあえず提案を見たいだけのニュアンスが含まれる場合、失注リスクが極めて高いためアラートを発動します。
+                    </p>
+                    <ul class="list-disc ml-5 text-red-800">
+                        <li>AIの確度スコアは「2点」で算出されます。</li>
+                        <li>出力結果やスプレッドシート転記用データに <strong>⚠️マーク</strong> と警告文が自動付与されます。（例：⚠️条件次第）</li>
+                        <li>営業担当者はこのマークを見た際、商談に進むか慎重にご判断ください。</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4 & 5 (Grid) -->
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <!-- Schedule -->
+            <div class="card border border-gray-200 mb-0">
+                <div class="card-header bg-blue-header flex justify-between items-center text-base">
+                    <span>④ スケジュール感</span>
+                    <span class="bg-blue-900 text-white text-xs py-1 px-2 rounded-full">MAX 10点</span>
+                </div>
+                <div class="card-body text-sm space-y-2">
+                    <p class="text-xs text-gray-500 mb-2">※選定時期と着手時期を分け、選定が近ければ高得点</p>
+                    <div class="flex"><span class="w-10 font-bold">10点</span><span>選定が3ヶ月以内</span></div>
+                    <div class="flex"><span class="w-10 font-bold">7点</span><span>選定が3〜6ヶ月以内</span></div>
+                    <div class="flex"><span class="w-10 font-bold">4点</span><span>選定が6ヶ月〜1年以内</span></div>
+                    <div class="flex"><span class="w-10 font-bold">2点</span><span>選定・着手とも1年以上先</span></div>
+                    <div class="flex"><span class="w-10 font-bold">1点</span><span>完全に未定・記載なし</span></div>
+                </div>
+            </div>
+
+            <!-- Selection -->
+            <div class="card border border-gray-200 mb-0">
+                <div class="card-header bg-blue-header flex justify-between items-center text-base">
+                    <span>⑤ 選定方法</span>
+                    <span class="bg-blue-900 text-white text-xs py-1 px-2 rounded-full">MAX 7点</span>
+                </div>
+                <div class="card-body text-sm space-y-2">
+                    <div class="flex"><span class="w-8 font-bold">7点</span><span>指名・随意契約</span></div>
+                    <div class="flex"><span class="w-8 font-bold">5点</span><span>コンペ（総合判断重視）</span></div>
+                    <div class="flex"><span class="w-8 font-bold">4点</span><span>実績コンペ</span></div>
+                    <div class="flex"><span class="w-8 font-bold">2点</span><span>価格コンペ・最安値重視</span></div>
+                    <div class="flex"><span class="w-8 font-bold">1点</span><span>未定・不明</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Judgment & Cut-off -->
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-10">
+            <h2 class="font-bold text-xl text-gray-800 mb-4 text-center">📊 最終判定と足切りルール</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-2 border-b pb-1">合計スコアによる判定</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center"><span class="bg-blue-600 text-white px-3 py-1 rounded font-bold w-20 text-center mr-3">75点以上</span> <strong>積極商談</strong>（即「商談したい」クリック推奨）</li>
+                        <li class="flex items-center"><span class="bg-yellow-500 text-white px-3 py-1 rounded font-bold w-20 text-center mr-3">50〜74点</span> <strong>条件次第</strong>（社内確認の上で判断）</li>
+                        <li class="flex items-center"><span class="bg-gray-500 text-white px-3 py-1 rounded font-bold w-20 text-center mr-3">49点以下</span> <strong>辞退推奨</strong>（原則「辞退する」）</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-red-600 mb-2 border-b pb-1">足切り（強制辞退）ルール</h3>
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-red-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>相性スコアが「0点（完全領域外）」の場合は、合計点を計算せず<strong>即辞退</strong>となります。</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-red-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>合計が50点以上であっても、相性スコアが「4点以下（足切り対象）」の場合は、判定が強制的に<strong>辞退推奨</strong>に引き下げられます。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
